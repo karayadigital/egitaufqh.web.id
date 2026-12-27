@@ -27,7 +27,7 @@ $('#lang-en').onclick = () => { setLang('en'); store.set('lang', 'en'); };
 /* ---------- lampu gudang ---------- */
 function setTheme(t) {
   root.dataset.theme = t; $('#lamp').setAttribute('aria-checked', t === 'day');
-  $('meta[name="theme-color"]').content = t === 'day' ? '#DCE5FF' : '#1230C4';
+  $('meta[name="theme-color"]').content = t === 'day' ? '#E8E9EC' : '#23252A';
   stage?.setTheme(t);
 }
 $('#lamp').onclick = () => { const t = root.dataset.theme === 'day' ? 'night' : 'day'; setTheme(t); store.set('lampu', t); };

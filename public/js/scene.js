@@ -12,8 +12,8 @@ const CAREER_LIFT = [0.35, 3.9, 7.5, 11.1];
 const DISPLAY = 1.15;                         // tinggi garpu saat memamerkan layar
 
 const LOOK = {
-  night: { fog: '#1230C4', floor: '#0B1F96', floorA: 0.84, steel: '#2747E6', beam: '#4E6DFF', crate: ['#1B3AD6', '#2C4CEB', '#1530B8', '#3B5BF2'], line: '#FFFFFF', sign: '#FFFFFF', signSide: '#7F97FF', year: '#5F7CFF', sun: 1.5, sky: 0.55 },
-  day:   { fog: '#DCE5FF', floor: '#C3D0FF', floorA: 0.8, steel: '#8FA5FF', beam: '#5876FA', crate: ['#F4F7FF', '#B4C4FF', '#CBD7FF', '#9DB1FF'], line: '#1230C4', sign: '#1230C4', signSide: '#6F88F2', year: '#92A7FA', sun: 2.3, sky: 1.25 },
+  night: { fog: '#23252A', floor: '#141519', floorA: 0.84, steel: '#4A4E57', beam: '#6B707B', crate: ['#3A3D45', '#4B4F59', '#30333A', '#5A5F6A'], line: '#FFFFFF', sign: '#FFFFFF', signSide: '#A9ADB6', year: '#70757F', sun: 1.7, sky: 0.6 },
+  day:   { fog: '#E8E9EC', floor: '#CDD0D5', floorA: 0.8, steel: '#A3A8B2', beam: '#7E848F', crate: ['#F4F5F7', '#BFC3CA', '#D3D6DB', '#ABB0B9'], line: '#23252A', sign: '#23252A', signSide: '#8C919B', year: '#9BA0AA', sun: 1.5, sky: 0.8 },
 };
 const SIGNAL = '#FF6A3D';
 
@@ -36,11 +36,11 @@ export function createScene(canvas, projects) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   renderer.autoClear = false;
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog('#1230C4', 10, 60);
+  scene.fog = new THREE.Fog('#23252A', 10, 60);
   const world = new THREE.Group();
   scene.add(world);
   const camera = new THREE.PerspectiveCamera(32, 1, 0.5, 220);
-  const sky = new THREE.HemisphereLight('#ffffff', '#4464ff', 0.6);
+  const sky = new THREE.HemisphereLight('#ffffff', '#8A8F9A', 0.6);
   const sun = new THREE.DirectionalLight('#ffffff', 1.6);
   sun.position.set(6, 14, 12);
   scene.add(sky, sun);
@@ -116,7 +116,7 @@ export function createScene(canvas, projects) {
   const tubes = [];
   for (let x = -60; x < 150; x += 9) tubes.push([x, 17.5, 3], [x, 17.5, 11]);
   instanced(box(5.5, 0.12, 0.3), tubeMat, tubes);
-  themed.push((L, t) => tubeMat.color.set(t === 'day' ? '#ffffff' : '#8FA5FF'));
+  themed.push((L, t) => tubeMat.color.set(t === 'day' ? '#ffffff' : '#A9ADB6'));
 
   /* lantai mengilap: dunia digambar terbalik dulu, lalu lantai setengah tembus di atasnya */
   const floorMat = new THREE.MeshBasicMaterial({ transparent: true });
@@ -154,7 +154,7 @@ export function createScene(canvas, projects) {
     const g = new THREE.Group();
     const frame = new THREE.Mesh(rounded(PANEL.w + 0.24, PANEL.h + 0.24, 0.18, 0.12), frameMat);
     frame.position.y = PANEL.h / 2 + 0.24;
-    const uni = THREE.UniformsUtils.merge([THREE.UniformsLib.fog, { map: { value: null }, on: { value: 0 }, y: { value: 0 }, off: { value: new THREE.Color('#0A1A80') }, hot: { value: new THREE.Color(SIGNAL) } }]);
+    const uni = THREE.UniformsUtils.merge([THREE.UniformsLib.fog, { map: { value: null }, on: { value: 0 }, y: { value: 0 }, off: { value: new THREE.Color('#15171B') }, hot: { value: new THREE.Color(SIGNAL) } }]);
     const m = new THREE.ShaderMaterial({ uniforms: uni, fog: true, vertexShader: SCREEN_V, fragmentShader: SCREEN_F });
     const glass = new THREE.Mesh(new THREE.PlaneGeometry(PANEL.w, PANEL.h), m);
     glass.position.set(0, PANEL.h / 2 + 0.24, 0.16);
@@ -404,7 +404,7 @@ export function createScene(canvas, projects) {
 function buildForklift(themed) {
   const root = new THREE.Group();
   const M = (o) => new THREE.MeshStandardMaterial({ roughness: 0.35, metalness: 0, envMapIntensity: 1, ...o });
-  const shell = M({ color: '#F6F8FF', roughness: 0.28 }), dark = M({ color: '#0A1450', roughness: 0.5 }), steel = M({ color: '#AEBBEE', roughness: 0.3, metalness: 0.5 });
+  const shell = M({ color: '#F6F8FF', roughness: 0.28 }), dark = M({ color: '#101114', roughness: 0.5 }), steel = M({ color: '#B9BDC6', roughness: 0.3, metalness: 0.5 });
   const glow = new THREE.MeshBasicMaterial({ color: SIGNAL }), white = new THREE.MeshBasicMaterial({ color: '#ffffff' });
   const add = (geo, m, x = 0, y = 0, z = 0, parent = root) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); parent.add(o); return o; };
   const box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
@@ -469,7 +469,7 @@ function buildForklift(themed) {
   const beamMat = new THREE.MeshBasicMaterial({ map: beamTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false });
   const beam = add(new THREE.PlaneGeometry(8, 5).rotateX(-Math.PI / 2), beamMat, 4.2, 0.03, 0);
   const shTex = drawTexture(256, 128, c => { c.filter = 'blur(14px)'; c.fillStyle = '#000'; c.fillRect(34, 34, 188, 60); });
-  const shMat = new THREE.MeshBasicMaterial({ map: shTex, transparent: true, depthWrite: false, color: '#04104F', opacity: 0.6 });
+  const shMat = new THREE.MeshBasicMaterial({ map: shTex, transparent: true, depthWrite: false, color: '#101114', opacity: 0.6 });
   const shade = add(new THREE.PlaneGeometry(5.2, 3.2).rotateX(-Math.PI / 2), shMat, -1.6, 0.02, 0);
   themed.push((L, t) => { beamMat.opacity = t === 'day' ? 0 : 0.5; shMat.opacity = t === 'day' ? 0.35 : 0.6; });
 
@@ -506,8 +506,8 @@ function drawName(c, w, h) {
 }
 function drawCrate(c, w) {
   c.fillStyle = '#F6F8FF'; c.fillRect(0, 0, w, w);
-  c.strokeStyle = '#1230C4'; c.lineWidth = 10; c.strokeRect(26, 26, w - 52, w - 52);
-  c.fillStyle = '#1230C4'; c.translate(116, 116); c.scale(7, 7);
+  c.strokeStyle = '#23252A'; c.lineWidth = 10; c.strokeRect(26, 26, w - 52, w - 52);
+  c.fillStyle = '#23252A'; c.translate(116, 116); c.scale(7, 7);
   for (const [x, y, a, b] of [[3, 30, 34, 7], [3, 21, 8, 12], [16, 12, 8, 21], [29, 3, 8, 30]]) { c.beginPath(); c.roundRect(x, y, a, b, 1.5); c.fill(); }
   c.setTransform(1, 0, 0, 1, 0, 0);
 }
@@ -519,9 +519,9 @@ function rounded(w, h, r, depth) {
 }
 /* ruang lampu kecil untuk pantulan di badan forklift */
 function studio(renderer) {
-  const s = new THREE.Scene(); s.background = new THREE.Color('#3A55D8');
+  const s = new THREE.Scene(); s.background = new THREE.Color('#5A5E68');
   const panel = (w, h, x, y, z, c, k) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); };
-  panel(9, 2, 0, 6, 3, '#ffffff', 7); panel(9, 2, 0, 6, -3, '#ffffff', 4); panel(3, 6, 8, 2, 4, '#ffffff', 2.5); panel(3, 6, -8, 2, 2, '#A9BAFF', 2); panel(20, 20, 0, -6, 0, '#0B1F96', 1);
+  panel(9, 2, 0, 6, 3, '#ffffff', 7); panel(9, 2, 0, 6, -3, '#ffffff', 4); panel(3, 6, 8, 2, 4, '#ffffff', 2.5); panel(3, 6, -8, 2, 2, '#B9BDC6', 2); panel(20, 20, 0, -6, 0, '#141519', 1);
   const g = new THREE.PMREMGenerator(renderer), rt = g.fromScene(s, 0.03); g.dispose();
   return rt.texture;
 }

@@ -3,32 +3,32 @@
 @font-face { font-family: "Familjen Grotesk"; src: url(../assets/font/familjen-grotesk.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
 
 :root {
-  --bg: #1230C4;
+  --bg: #23252A;
   --ink: #FFFFFF;
-  --soft: #D3DCFF;
+  --soft: #D2D5DB;
   --rule: rgba(255, 255, 255, .28);
   --btn: #FFFFFF;
-  --btn-ink: #1230C4;
+  --btn-ink: #23252A;
   --signal: #FF6A3D;
-  --sheet: #EEF2FF;
-  --sheet-ink: #0C1F8F;
-  --sheet-soft: #3E50B4;
-  --sheet-rule: rgba(18, 48, 196, .25);
+  --sheet: #F1F2F4;
+  --sheet-ink: #1B1D21;
+  --sheet-soft: #565B65;
+  --sheet-rule: rgba(35, 37, 42, .22);
   --display: "Anybody", "Arial Black", sans-serif;
   --text: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
   --side: clamp(20px, 4.4vw, 72px);
   color-scheme: dark;
 }
 :root[data-theme="day"] {
-  --bg: #DCE5FF;
-  --ink: #0C1F8F;
-  --soft: #2B3EA8;
-  --rule: rgba(12, 31, 143, .28);
-  --btn: #1230C4;
+  --bg: #E8E9EC;
+  --ink: #1B1D21;
+  --soft: #484D56;
+  --rule: rgba(27, 29, 33, .28);
+  --btn: #23252A;
   --btn-ink: #FFFFFF;
-  --sheet: #1230C4;
+  --sheet: #23252A;
   --sheet-ink: #FFFFFF;
-  --sheet-soft: #D3DCFF;
+  --sheet-soft: #D2D5DB;
   --sheet-rule: rgba(255, 255, 255, .28);
   color-scheme: light;
 }
